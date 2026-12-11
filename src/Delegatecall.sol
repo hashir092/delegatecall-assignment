@@ -1,12 +1,3 @@
-Delegatecall in Solidity
-delegatecall() ek low-level function hai jo doosre smart contract ka code execute karta hai, lekin storage aur context calling apne contract ka use karta hai.
-Yaani:
-- Code: Doosre contract ka.
-- Storage: Current contract ki.
-- msg.sender: Original caller.
-- msg.value: Original call ki ETH value.
-
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
@@ -35,3 +26,11 @@ contract Main {
         require(success, "Delegatecall failed");
     }
 }
+
+// Delegatecall in Solidity
+// delegatecall() ek low-level function hai jo doosre smart contract ka code execute karta hai, lekin storage aur context calling apne contract ka use karta hai.
+// Yaani:
+// - Code: Doosre contract ka.
+// - Storage: Current contract ki.
+// - msg.sender: Original caller.
+// - msg.value: Original call ki ETH value.
