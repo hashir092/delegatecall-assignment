@@ -2,26 +2,18 @@
 pragma solidity ^0.8.24;
 
 contract Logic {
+    uint256 public number;
 
-    uint public number;
-
-    function setNumber(uint _number) public {
+    function setNumber(uint256 _number) public {
         number = _number;
     }
 }
 
 contract Main {
+    uint256 public number;
 
-    uint public number;
-
-    function updateNumber(address _logic, uint _number) public {
-
-        (bool success, ) = _logic.delegatecall(
-            abi.encodeWithSignature(
-                "setNumber(uint256)",
-                _number
-            )
-        );
+    function updateNumber(address _logic, uint256 _number) public {
+        (bool success,) = _logic.delegatecall(abi.encodeWithSignature("setNumber(uint256)", _number));
 
         require(success, "Delegatecall failed");
     }
